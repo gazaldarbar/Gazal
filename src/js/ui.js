@@ -17,27 +17,33 @@ press('courseChips',function(f){$$('.course-card').forEach(function(c){c.hidden=
 /* course popup */
 var cd=$('#courseDialog');
 var from,still=matchMedia('(prefers-reduced-motion: reduce)').matches,cimg=$('img',cd);
-function frames(){var a=from.getBoundingClientRect(),b=cd.getBoundingClientRect();return[{transform:'translate('+(a.left+a.width/2-b.left-b.width/2)+'px,'+(a.top+a.height/2-b.top-b.height/2)+'px) scale('+a.width/b.width+')',opacity:0},{transform:'none',opacity:1}]}
+function frames(){var a=from.getBoundingClientRect(),b=cd.getBoundingClientRect();return[{transform:'translate('+(a.left+a.width/2-b.left-b.width/2)+'px,'+(a.top+a.height/2-b.top-b.height/2)+'px) scale('+a.width/b.width+','+a.height/b.height+')',borderRadius:'48px',opacity:.6},{transform:'none',borderRadius:'16px',opacity:1}]}
 function shut(){if(still||!cd.animate)return cd.close();cd.animate(frames().reverse(),{duration:280,easing:'cubic-bezier(.4,0,.7,.2)'}).onfinish=function(){cd.close()}}
 $$('.course-card').forEach(function(c){
  var src=R+'images/courses/course'+c.dataset.course+'.webp';
  c.addEventListener('pointerdown',function(){new Image().src=src},{passive:true});
- function open(){var t=$('h3',c).textContent;from=c;$('h2',cd).textContent=t;$('p',cd).textContent=$('p',c).textContent;cimg.src=src;cimg.alt=t;$('a',cd).href='https://wa.me/919847310800?text='+encodeURIComponent('Hello Gazal Darbar, I would like to know about the '+t+' course.');cd.showModal();cd.scrollTop=0;
+ function open(){var t=$('h3',c).textContent;from=c;$('h2',cd).textContent=t;$('p',cd).textContent=$('p',c).textContent;cimg.src=src;cimg.alt=t;$('a',cd).href='https://wa.me/919847310800?text='+encodeURIComponent('Hello Gazal Darbar, I would like to know about the '+t+' course.');cd.showModal();cd.scrollTop=0;c.style.visibility='hidden';
   if(!still&&cd.animate){cd.animate(frames(),{duration:520,easing:'cubic-bezier(.16,1,.3,1)'});[].slice.call(cd.querySelectorAll('img,h2,p,a')).forEach(function(e,i){e.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:450,delay:140+i*70,easing:'ease-out',fill:'backwards'})})}}
  c.onclick=open;c.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}});
 cd.addEventListener('cancel',function(e){e.preventDefault();shut()});
+cd.addEventListener('close',function(){if(from)from.style.visibility=''});
 /* gallery */
 var all=[];Object.keys(galleryData).forEach(function(k){galleryData[k].images.forEach(function(m){all.push({k:k,m:m})})});
 var grid=$('#galleryGrid'),chips=$('#galleryChips'),list=all,n=0,lb=$('#lightbox'),img=$('img',lb),range=$('input',lb);
 function thumb(s){return R+'images/thumbs/'+s.split('/').pop().replace(/\.\w+$/,'.webp')}
-function render(f){list=f==='all'?all:all.filter(function(x){return x.k===f});grid.textContent='';list.forEach(function(x,i){var b=document.createElement('button'),p=new Image();b.type='button';p.loading='lazy';p.src=thumb(x.m.src);p.onerror=function(){p.onerror=null;p.src=R+x.m.src};p.alt=x.m.alt||x.m.caption;b.appendChild(p);b.onclick=function(){go(i);lb.showModal()};grid.appendChild(b)})}
+function render(f){list=f==='all'?all:all.filter(function(x){return x.k===f});grid.textContent='';list.forEach(function(x,i){var b=document.createElement('button'),p=new Image();b.type='button';p.loading='lazy';p.src=thumb(x.m.src);p.onerror=function(){p.onerror=null;p.src=R+x.m.src};p.alt=x.m.alt||x.m.caption;b.appendChild(p);b.onclick=function(){origin=b;go(i);lb.showModal();if(!still&&img.animate)requestAnimationFrame(grow)};grid.appendChild(b)})}
 Object.keys(galleryData).filter(function(k){return galleryData[k].images.length}).sort(function(a,b){return (b==='studentPerformances')-(a==='studentPerformances')}).concat('all').forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.f=k;b.textContent=k==='all'?'All':galleryData[k].label;b.setAttribute('aria-pressed',k==='studentPerformances');chips.appendChild(b)});
 press('galleryChips',render);render('studentPerformances');
+var origin;
+function flip(){var a=origin.getBoundingClientRect(),h=Math.min(innerHeight*.7,innerWidth*a.height/a.width),r=img.getBoundingClientRect(),w=r.width||innerWidth*.9;return'translate('+(a.left+a.width/2-innerWidth/2)+'px,'+(a.top+a.height/2-innerHeight/2)+'px) scale('+a.width/w+')'}
+function grow(){img.animate([{transform:flip(),opacity:.5},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'})}
 function go(i){n=(i+list.length)%list.length;var m=list[n].m;img.classList.remove('zoom','show');img.onload=function(){img.classList.add('show')};img.src=R+m.src;img.alt=m.alt||m.caption;$('figcaption',lb).textContent=m.caption+'  ·  '+(n+1)+' / '+list.length;range.max=list.length-1;range.value=n}
 $$('#lightbox [data-d]').forEach(function(b){b.onclick=function(){go(n+ +b.dataset.d)}});range.oninput=function(){go(+range.value)};
 img.onclick=function(){img.classList.toggle('zoom')};
 var x0,y0;img.addEventListener('touchstart',function(e){x0=e.touches.length===1?e.touches[0].clientX:null;y0=e.touches[0].clientY},{passive:true});
-img.addEventListener('touchend',function(e){if(x0==null||img.classList.contains('zoom'))return;var t=e.changedTouches[0],dx=t.clientX-x0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(t.clientY-y0)*1.25)go(n+(dx<0?1:-1))});
+img.addEventListener('touchmove',function(e){if(x0==null||img.classList.contains('zoom'))return;var t=e.touches[0],dy=t.clientY-y0;if(dy>0&&dy>Math.abs(t.clientX-x0)){img.style.translate='0 '+dy+'px';img.style.scale=Math.max(.6,1-dy/900)}},{passive:true});
+img.addEventListener('touchcancel',function(){img.style.translate=img.style.scale=''});
+img.addEventListener('touchend',function(e){if(x0==null||img.classList.contains('zoom'))return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;img.style.translate=img.style.scale='';if(dy>110&&dy>Math.abs(dx)){lb.close();return}if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(t.clientY-y0)*1.25)go(n+(dx<0?1:-1))});
 lb.addEventListener('keydown',function(e){if(e.target!==range){if(e.key==='ArrowRight')go(n+1);if(e.key==='ArrowLeft')go(n-1)}});
 $$('dialog').forEach(function(d){var x=d===cd?shut:function(){d.close()};$('.x',d).onclick=x;d.addEventListener('click',function(e){if(e.target===d)x()})});
 /* lazy map */
