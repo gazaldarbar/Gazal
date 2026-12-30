@@ -1,5 +1,5 @@
 /* === 2027 redesign: edit colours here === */
-:root,:root[data-theme]{--gold:#c9a46a;--color-bronze:#c9a46a;--color-bronze-light:#e4c992;--color-bronze-deep:#9c7b45;--rgb-glow:201,164,106}
+:root,:root[data-theme]{--gold:#FF5A1F;--color-bronze:#FF5A1F;--color-bronze-light:#FF7A4A;--color-bronze-deep:#d94712;--rgb-glow:255,90,31}
 h1,h2,h3{letter-spacing:.01em}.section-title em,.eyebrow,.stat-number{color:var(--gold)}
 .btn-bronze{background:var(--gold);color:#111;border-color:var(--gold)}
 [hidden]{display:none!important}
@@ -9,13 +9,13 @@ h1,h2,h3{letter-spacing:.01em}.section-title em,.eyebrow,.stat-number{color:var(
 @keyframes fadein{from{opacity:0}}@keyframes soft{from{opacity:0;transform:translateY(22px);filter:blur(8px)}}
 .rise{opacity:0;translate:0 18px;transition:opacity .8s,translate .8s}.rise.in-view{opacity:1;translate:0 0}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:1.5rem auto}
-.chips button{min-height:44px;padding:0 1.1rem;border:1px solid #c9a46a66;border-radius:99px;background:none;color:#eee;font:inherit;cursor:pointer}
+.chips button{min-height:44px;padding:0 1.1rem;border:1px solid #FF5A1F66;border-radius:99px;background:none;color:#eee;font:inherit;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--gold);color:#111}
 .course-card{cursor:pointer;transition:translate .4s,border-color .4s}.course-card:hover,.course-card:focus-visible{translate:0 -6px;border-color:var(--gold)}
 .g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(45%,220px),1fr));gap:.6rem}
 .g-grid button{padding:0;border:0;background:none;overflow:hidden;border-radius:10px;aspect-ratio:3/4;cursor:zoom-in}
 .g-grid img{width:100%;height:100%;object-fit:cover;transition:scale .6s}.g-grid button:hover img{scale:1.06}
-dialog{margin:auto;background:#121212;color:#eee;border:1px solid #c9a46a55;border-radius:16px;padding:1.2rem;width:min(92vw,520px);max-height:90dvh}
+dialog{margin:auto;background:#121212;color:#eee;border:1px solid #FF5A1F55;border-radius:16px;padding:1.2rem;width:min(92vw,520px);max-height:90dvh}
 dialog[open]{animation:soft .4s both}dialog::backdrop{background:#000d}
 #courseDialog[open]{animation:none}#courseDialog img{display:block;width:100%;height:auto;max-height:55dvh;object-fit:contain;border-radius:10px;margin-bottom:1rem}#courseDialog p{margin:.7rem 0 1.2rem}
 .x{float:right;width:44px;height:44px;border:0;background:none;color:#fff;font-size:1.8rem;cursor:pointer}
@@ -34,11 +34,6 @@ dialog[open]{animation:soft .4s both}dialog::backdrop{background:#000d}
 .quickbar a{flex:1;text-align:center;padding:.9rem;color:#fff}.quickbar a+a{background:var(--gold);color:#111}body{padding-bottom:56px}.back-to-top{bottom:72px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise,#lightbox img{opacity:1;translate:none}}
 /* no blue tap flash, selection or focus box */
-*{-webkit-tap-highlight-color:transparent}::selection{background:#c9a46a55}
+*{-webkit-tap-highlight-color:transparent}::selection{background:#FF5A1F55}
 button,a,img,.course-card,.academy-piano,.interactive-tabla-section,.interactive-guitar{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-:focus:not(:focus-visible){outline:0}:focus-visible{outline:2px solid #c9a46a;outline-offset:3px}
-/* readable text on the yellow sections */
-:is(#about,#courses,#why-us,#gallery) :is(.eyebrow,.section-title em,.section-title em span){color:#173b2c!important;opacity:1}
-:is(#courses,#gallery) .chips button{color:#173b2c;border-color:#173b2c99}
-:is(#courses,#gallery) .chips button[aria-pressed=true]{background:#173b2c;color:#fff}
-#courses .course-icon,#courses .course-icon svg{color:#173b2c;stroke:#173b2c;opacity:1}
+:focus:not(:focus-visible){outline:0}:focus-visible{outline:2px solid #FF5A1F;outline-offset:3px}

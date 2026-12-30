@@ -25,9 +25,9 @@ for lang,path in (('ml',''),('en','en/')):
     os.makedirs(path or '.',exist_ok=True)
     open(path+'index.html','w',encoding='utf-8').write(str(d))
 os.makedirs('assets',exist_ok=True)
-js=['gallery-data','main','scroll','ui','interactive-piano','interactive-tabla','interactive-guitar']
+js=['gallery-data','main','scroll','ui','interactive-piano','interactive-tabla','interactive-guitar','fx']
 open('/tmp/app.js','w').write('\n;'.join(open(f'src/js/{n}.js',encoding='utf-8').read() for n in js))
-open('/tmp/app.css','w').write(open('src/css/fonts.css').read()+open('src/css/base.css').read()+open('src/css/design.css').read())
+open('/tmp/app.css','w').write(open('src/css/fonts.css').read()+open('src/css/base.css').read()+open('src/css/design.css').read()+open('src/css/theme.css').read())
 import shutil;shutil.copy('/tmp/app.css','src/.bundle.css')
 subprocess.run('npx --no-install esbuild /tmp/app.js --minify --outfile=assets/app.js',shell=True,check=True)
 subprocess.run('npx --no-install esbuild src/.bundle.css --bundle --minify --loader:.woff2=file --loader:.woff=file --external:../images/* --outfile=assets/app.css',shell=True,check=True)

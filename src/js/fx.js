@@ -1,0 +1,33 @@
+(function(){
+var R=document.documentElement.dataset.root||'',still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
+/* ribbon: course names taken from the cards */
+var rb=el('div','ribbon'),tr=el('div');rb.setAttribute('aria-hidden','true');
+for(var k=0;k<2;k++)document.querySelectorAll('.course-card h3').forEach(function(h){var b=el('b');b.textContent=h.textContent;tr.appendChild(b)});
+rb.appendChild(tr);document.getElementById('statsBar').after(rb);
+/* gallery film strip */
+var st=el('div','strip'),row=el('div');st.setAttribute('aria-hidden','true');
+galleryData.classes.images.slice(0,10).forEach(function(m){var i=new Image();i.loading='lazy';i.alt='';i.src=R+'images/thumbs/'+m.src.split('/').pop().replace(/\.\w+$/,'.webp');row.appendChild(i)});
+st.appendChild(row);document.getElementById('galleryChips').before(st);
+/* sound waves under each instrument */
+['piano','interactive-tabla','guitar'].forEach(function(id){var s=document.getElementById(id),q=el('div','eq');q.setAttribute('aria-hidden','true');for(var i=0;i<24;i++)q.appendChild(el('i'));s.firstElementChild.appendChild(q);
+ s.addEventListener('pointerdown',function(e){if(still||!e.target.closest('button'))return;[].forEach.call(q.children,function(b,i){b.animate([{transform:'scaleY(.08)'},{transform:'scaleY('+(.25+Math.random()*.75)+')'},{transform:'scaleY(.08)'}],{duration:700,delay:Math.abs(i-12)*18,easing:'ease-out'})})})});
+/* spotlight + tilt */
+if(!still)document.querySelectorAll('.course-card').forEach(function(c){
+ function move(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--x',x*100+'%');c.style.setProperty('--y',y*100+'%');c.style.setProperty('--ry',(x-.5)*8+'deg');c.style.setProperty('--rx',(.5-y)*8+'deg')}
+ function off(){['--x','--y','--rx','--ry'].forEach(function(p){c.style.removeProperty(p)})}
+ c.addEventListener('pointermove',move);c.addEventListener('pointerdown',move);['pointerleave','pointerup','pointercancel'].forEach(function(n){c.addEventListener(n,off)})});
+if(still)return;
+/* scroll effects: word light-up, photo, journey, strip. Text itself is unchanged */
+var p=document.querySelector('#about .lead-text'),parts=p.textContent.split(/(\s+)/),words=[];p.textContent='';
+parts.forEach(function(t){if(!t.trim()){p.append(t);return}var s=el('span','w');s.textContent=t;words.push(s);p.appendChild(s)});
+var ex=document.querySelector('.expand'),jo=document.querySelector('#journey ol'),busy;
+function clamp(v){return Math.max(0,Math.min(1,v))}
+function frame(){busy=0;var H=innerHeight,a=p.getBoundingClientRect(),n=clamp((H*.85-a.top)/(a.height+H*.25))*words.length;
+ words.forEach(function(w,i){w.style.opacity=i<n?1:.25});
+ var b=ex.getBoundingClientRect();ex.style.setProperty('--p',clamp(-b.top/(b.height-H)*1.3+.15));
+ jo.style.setProperty('--p',clamp((H*.85-jo.getBoundingClientRect().top)/(H*.45)));
+ var c=st.getBoundingClientRect();st.style.setProperty('--p',clamp((H-c.top)/(H+c.height)))}
+function tick(){if(!busy)busy=requestAnimationFrame(frame)}
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);frame();
+})();
