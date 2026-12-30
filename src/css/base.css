@@ -1771,7 +1771,7 @@ html[data-theme="8"] .lightbox{
   user-select:none;
   -webkit-user-select:none;
   -webkit-tap-highlight-color:transparent;
-  touch-action:none;
+  touch-action:pan-y pinch-zoom;
 }
 
 .guitar-image{
@@ -1814,7 +1814,7 @@ html[data-theme="8"] .lightbox{
   appearance:none;
   -webkit-appearance:none;
 
-  touch-action:none;
+  touch-action:pan-y pinch-zoom;
   -webkit-tap-highlight-color:transparent;
 }
 
