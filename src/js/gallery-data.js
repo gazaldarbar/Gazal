@@ -126,25 +126,11 @@ var galleryData = {
   },
   studentPerformances: {
     label: "Student Performances",
-    images: [
-      { src:"images/gallery/student-performances/student-showcase-gazal-darbar.jpg",
-        date:"2024-08-01", caption:"Student Showcase",
-        alt:"Student performing a flute showcase at a Gazal Darbar event" },
-      { src:"images/gallery/student-performances/live-performance-gazal-darbar.jpg",
-        date:"2024-07-01", caption:"Live Performance",
-        alt:"Gazal Darbar student performing live on stage" },
-      { src:"images/gallery/student-performances/bharatanatyam-recital-gazal-darbar.jpg",
-        date:"2024-02-01", caption:"Bharatanatyam Recital",
-        alt:"Student performing a Bharatanatyam recital at Gazal Darbar" }
-    ]
+    images: []
   },
   workshopsEvents: {
     label: "Workshops & Events",
-    images: [
-      { src:"images/gallery/workshops-events/cinematic-dance-workshop-gazal-darbar.jpg",
-        date:"2024-01-15", caption:"Cinematic Dance Workshop",
-        alt:"Students taking part in a cinematic dance workshop at Gazal Darbar" }
-    ]
+    images: []
   }
 };
 

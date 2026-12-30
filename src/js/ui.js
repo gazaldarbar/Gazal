@@ -16,24 +16,25 @@ function press(g,fn){$('#'+g).addEventListener('click',function(e){var b=e.targe
 press('courseChips',function(f){$$('.course-card').forEach(function(c){c.hidden=f!=='all'&&c.dataset.cat!==f;c.classList.add('in-view')})});
 /* course popup */
 var cd=$('#courseDialog');
-var from,still=matchMedia('(prefers-reduced-motion: reduce)').matches,cimg=$('img',cd);
-function frames(){var a=from.getBoundingClientRect(),b=cd.getBoundingClientRect();return[{transform:'translate('+(a.left+a.width/2-b.left-b.width/2)+'px,'+(a.top+a.height/2-b.top-b.height/2)+'px) scale('+a.width/b.width+','+a.height/b.height+')',borderRadius:'48px',opacity:.6},{transform:'none',borderRadius:'16px',opacity:1}]}
-function shut(){if(still||!cd.animate)return cd.close();cd.animate(frames().reverse(),{duration:280,easing:'cubic-bezier(.4,0,.7,.2)'}).onfinish=function(){cd.close()}}
+var d_body=document.body,from,still=matchMedia('(prefers-reduced-motion: reduce)').matches,cimg=$('img',cd);
+function frames(){var a=from.getBoundingClientRect(),b=cd.getBoundingClientRect();return[{transform:'translate3d('+(a.left+a.width/2-b.left-b.width/2)+'px,'+(a.top+a.height/2-b.top-b.height/2)+'px,0) scale('+a.width/b.width+','+a.height/b.height+')',opacity:0},{opacity:1,offset:.35},{transform:'translate3d(0,0,0) scale(1,1)',opacity:1}]}
+function shut(){var done=function(){cd.close()};if(still||!cd.animate)return done();cd.animate([{transform:'none',opacity:1},{transform:'translate3d(0,24px,0) scale(.94)',opacity:0}],{duration:220,easing:'ease-in',fill:'forwards'}).onfinish=function(){done();cd.getAnimations().forEach(function(a){a.cancel()})}}
 $$('.course-card').forEach(function(c){
  var src=R+'images/courses/course'+c.dataset.course+'.webp';
  c.addEventListener('pointerdown',function(){new Image().src=src},{passive:true});
- function open(){var t=$('h3',c).textContent;from=c;$('h2',cd).textContent=t;$('p',cd).textContent=$('p',c).textContent;cimg.src=src;cimg.alt=t;$('a',cd).href='https://wa.me/919847310800?text='+encodeURIComponent('Hello Gazal Darbar, I would like to know about the '+t+' course.');cd.showModal();cd.scrollTop=0;c.style.visibility='hidden';
-  if(!still&&cd.animate){cd.animate(frames(),{duration:520,easing:'cubic-bezier(.16,1,.3,1)'});[].slice.call(cd.querySelectorAll('img,h2,p,a')).forEach(function(e,i){e.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:450,delay:140+i*70,easing:'ease-out',fill:'backwards'})})}}
+ function open(){var t=$('h3',c).textContent;from=c;$('h2',cd).textContent=t;$('p',cd).textContent=$('p',c).textContent;cimg.src=src;cimg.alt=t;$('a',cd).href='https://wa.me/919847310800?text='+encodeURIComponent('Hello Gazal Darbar, I would like to know about the '+t+' course.');d_body.classList.add('popup');var shown=false;function show(){if(shown)return;shown=true;cd.showModal();cd.scrollTop=0;c.style.visibility='hidden';
+  if(!still&&cd.animate){cd.animate(frames(),{duration:460,easing:'cubic-bezier(.2,.8,.2,1)'});[].slice.call(cd.querySelectorAll('img,h2,p,a')).forEach(function(e,i){e.animate([{opacity:0,transform:'translate3d(0,10px,0)'},{opacity:1,transform:'none'}],{duration:320,delay:130+i*45,easing:'ease-out',fill:'backwards'})})}}
+  (cimg.decode?cimg.decode():Promise.resolve()).then(show,show);setTimeout(show,180)}
  c.onclick=open;c.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}});
 cd.addEventListener('cancel',function(e){e.preventDefault();shut()});
-cd.addEventListener('close',function(){if(from)from.style.visibility=''});
+cd.addEventListener('close',function(){d_body.classList.remove('popup');if(from)from.style.visibility=''});
 /* gallery */
 var all=[];Object.keys(galleryData).forEach(function(k){galleryData[k].images.forEach(function(m){all.push({k:k,m:m})})});
 var grid=$('#galleryGrid'),chips=$('#galleryChips'),list=all,n=0,lb=$('#lightbox'),img=$('img',lb),range=$('input',lb);
 function thumb(s){return R+'images/thumbs/'+s.split('/').pop().replace(/\.\w+$/,'.webp')}
 function render(f){list=f==='all'?all:all.filter(function(x){return x.k===f});grid.textContent='';list.forEach(function(x,i){var b=document.createElement('button'),p=new Image();b.type='button';p.loading='lazy';p.src=thumb(x.m.src);p.onerror=function(){p.onerror=null;p.src=R+x.m.src};p.alt=x.m.alt||x.m.caption;b.appendChild(p);b.onclick=function(){origin=b;go(i);lb.showModal();if(!still&&img.animate)requestAnimationFrame(grow)};grid.appendChild(b)})}
-Object.keys(galleryData).filter(function(k){return galleryData[k].images.length}).sort(function(a,b){return (b==='studentPerformances')-(a==='studentPerformances')}).concat('all').forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.f=k;b.textContent=k==='all'?'All':galleryData[k].label;b.setAttribute('aria-pressed',k==='studentPerformances');chips.appendChild(b)});
-press('galleryChips',render);render('studentPerformances');
+Object.keys(galleryData).filter(function(k){return galleryData[k].images.length}).sort(function(a,b){return (b==='studentPerformances')-(a==='studentPerformances')}).concat('all').forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.f=k;b.textContent=k==='all'?'All':galleryData[k].label;b.setAttribute('aria-pressed',chips.children.length===0);chips.appendChild(b)});
+press('galleryChips',render);render(chips.firstChild.dataset.f);
 var origin;
 function flip(){var a=origin.getBoundingClientRect(),h=Math.min(innerHeight*.7,innerWidth*a.height/a.width),r=img.getBoundingClientRect(),w=r.width||innerWidth*.9;return'translate('+(a.left+a.width/2-innerWidth/2)+'px,'+(a.top+a.height/2-innerHeight/2)+'px) scale('+a.width/w+')'}
 function grow(){img.animate([{transform:flip(),opacity:.5},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'})}
