@@ -29,9 +29,6 @@ dialog[open]{animation:soft .4s both}dialog::backdrop{background:#000d}
 .tabla-zone,.tabla-zone:hover,.tabla-zone:active,.tabla-zone:focus,.tabla-zone.is-playing{background:none!important;border-color:transparent!important;box-shadow:none!important;outline:0!important;animation:none!important}
 .tabla-zone::before,.tabla-zone::after{display:none!important}
 .privacy{max-width:700px;margin:1rem auto;padding:0 1rem;font-size:.85rem}
-.quickbar{display:none}
-@media(max-width:768px){.quickbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:900;padding-bottom:env(safe-area-inset-bottom);background:#111}
-.quickbar a{flex:1;text-align:center;padding:.9rem;color:#fff}.quickbar a+a{background:var(--gold);color:#111}body{padding-bottom:56px}.back-to-top{bottom:72px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise,#lightbox img{opacity:1;translate:none}}
 /* no blue tap flash, selection or focus box */
 *{-webkit-tap-highlight-color:transparent}::selection{background:#FF5A1F55}
