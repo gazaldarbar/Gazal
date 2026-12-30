@@ -22,6 +22,10 @@ for lang,path in (('ml',''),('en','en/')):
         for e in d.find_all(True):
             for k in ('src','href'):
                 if str(e.get(k,'')).startswith(('images/','assets/','manifest')): e[k]='../'+e[k]
+    v=str(int(datetime.datetime.now().timestamp()))
+    for e in d.find_all(['link','script']):
+        for k in ('href','src'):
+            if str(e.get(k,'')).endswith(('assets/app.css','assets/app.js')): e[k]+='?v='+v
     os.makedirs(path or '.',exist_ok=True)
     open(path+'index.html','w',encoding='utf-8').write(str(d))
 os.makedirs('assets',exist_ok=True)

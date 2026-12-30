@@ -40,18 +40,26 @@ function clamp(v){return Math.max(0,Math.min(1,v))}
 function seg(a,b){var x=clamp((p-a)/(b-a));return x*x*(3-2*x)}
 function mix(a,b,t){return a+(b-a)*t}
 function size(){vw=pin.clientWidth;vh=pin.clientHeight;W=door.offsetWidth;H=door.offsetHeight;
- var below=copy.offsetTop+copy.offsetHeight+16,free=vh-below-44;s0=Math.max(.5,Math.min(1,free/H));y0=below+H*s0/2-vh/2;s1=Math.max(vw/(W*.62),vh/(H*.7))*1.15}
+ var below=copy.offsetTop+copy.offsetHeight+16,free=(vh-below)*.88-24;s0=Math.max(.45,Math.min(1,free/H));y0=below+H*s0/2-vh/2;s1=Math.max(vw/(W*.62),vh/(H*.7))*1.15}
 function frame(now){t0=t0||now;var intro=1-Math.pow(1-clamp((now-t0)/1500),3),r=home.getBoundingClientRect(),want=clamp(-r.top/(r.height-vh));
  p+=(want-p)*.14;var turn=seg(0,.3),move=seg(0,.3),open=seg(.28,.55),dolly=seg(.42,.74);
  if(r.bottom>0){
-  var yaw=mix(-34,0,turn)-(1-intro)*28+mx*5*(1-turn),sc=mix(mix(s0,1,move),s1,dolly)*(.82+.18*intro);
+  var yaw=mix(-28,0,turn)-(1-intro)*28+mx*5*(1-turn),sc=mix(mix(s0,1,move),s1,dolly)*(.82+.18*intro);
   door.style.transform='translate(-50%,-50%) translateY('+(mix(y0,0,move)+(1-intro)*60-dolly*H*.04*s1)+'px) scale('+sc+') rotateY('+yaw+'deg)';
   door.parentNode.style.opacity=intro;
-  L.style.transform='rotateY('+(-open*108)+'deg)';Rr.style.transform='rotateY('+(open*108)+'deg)';
-  L.style.filter=Rr.style.filter='brightness('+(1-open*.45)+')';glow.style.opacity=.25+open*.75;
+  L.style.transform='rotateY('+(open*72)+'deg)';Rr.style.transform='rotateY('+(-open*72)+'deg)';
+  L.style.filter=Rr.style.filter='brightness('+(1-open*.45)+')';glow.style.opacity=Math.min(1,open*25)*(.3+open*.7);
   var gone=seg(.01,.18);copy.style.opacity=1-gone;copy.style.translate='0 '+(-gone*120)+'px';copy.style.visibility=gone>.98?'hidden':'visible';
   lit.style.opacity=seg(.52,.66);lit.style.setProperty('--white',seg(.62,.74))}
  requestAnimationFrame(frame)}
 addEventListener('pointermove',function(e){if(e.pointerType==='mouse')mx=e.clientX/innerWidth*2-1},{passive:true});
 addEventListener('resize',size);size();addEventListener('load',size);requestAnimationFrame(frame);
+})();
+
+/* waves take the colour of the section they lead into */
+(function(){
+var W='#FAFAF8',G='#2B2D31',O='#FF5A1F55';
+[['statsBar',G],['courses',W],['interactive-tabla',G],['journey',W],['why-us',O],['guitar',G],['gallery',O],['contact',W]].forEach(function(s){
+ var t=document.getElementById(s[0]);if(!t)return;var w=document.createElement('div');w.className='sea';w.setAttribute('aria-hidden','true');w.style.setProperty('--c',s[1]);t.before(w)});
+var f=document.querySelector('.site-footer');if(f){var w=document.createElement('div');w.className='sea';w.style.setProperty('--c',G);f.before(w)}
 })();

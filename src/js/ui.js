@@ -31,8 +31,8 @@ var all=[];Object.keys(galleryData).forEach(function(k){galleryData[k].images.fo
 var grid=$('#galleryGrid'),chips=$('#galleryChips'),list=all,n=0,lb=$('#lightbox'),img=$('img',lb),range=$('input',lb);
 function thumb(s){return R+'images/thumbs/'+s.split('/').pop().replace(/\.\w+$/,'.webp')}
 function render(f){list=f==='all'?all:all.filter(function(x){return x.k===f});grid.textContent='';list.forEach(function(x,i){var b=document.createElement('button'),p=new Image();b.type='button';p.loading='lazy';p.src=thumb(x.m.src);p.onerror=function(){p.onerror=null;p.src=R+x.m.src};p.alt=x.m.alt||x.m.caption;b.appendChild(p);b.onclick=function(){go(i);lb.showModal()};grid.appendChild(b)})}
-['all'].concat(Object.keys(galleryData).filter(function(k){return galleryData[k].images.length})).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.f=k;b.textContent=k==='all'?'All':galleryData[k].label;b.setAttribute('aria-pressed',k==='all');chips.appendChild(b)});
-press('galleryChips',render);render('all');
+Object.keys(galleryData).filter(function(k){return galleryData[k].images.length}).sort(function(a,b){return (b==='studentPerformances')-(a==='studentPerformances')}).concat('all').forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.f=k;b.textContent=k==='all'?'All':galleryData[k].label;b.setAttribute('aria-pressed',k==='studentPerformances');chips.appendChild(b)});
+press('galleryChips',render);render('studentPerformances');
 function go(i){n=(i+list.length)%list.length;var m=list[n].m;img.classList.remove('zoom','show');img.onload=function(){img.classList.add('show')};img.src=R+m.src;img.alt=m.alt||m.caption;$('figcaption',lb).textContent=m.caption+'  ·  '+(n+1)+' / '+list.length;range.max=list.length-1;range.value=n}
 $$('#lightbox [data-d]').forEach(function(b){b.onclick=function(){go(n+ +b.dataset.d)}});range.oninput=function(){go(+range.value)};
 img.onclick=function(){img.classList.toggle('zoom')};
