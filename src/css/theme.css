@@ -20,17 +20,11 @@ html[data-theme="9"] #home{display:block!important;height:320vh;min-height:0;pad
 #home .hero-content{position:absolute;left:0;right:0;top:92px;z-index:3;margin:0 auto;text-align:center}
 #home .hero-logo{width:min(62vw,300px,42vh);height:auto;margin-inline:auto}
 #home .hero-dancer{display:none}
-.scene{position:absolute;inset:0;z-index:2;perspective:1100px;pointer-events:none}
-.door{position:absolute;left:50%;top:50%;width:min(78vw,36vh);aspect-ratio:840/1410;transform:translate(-50%,-50%);transform-style:preserve-3d;transform-origin:50% 50%}
-.door img{display:block;width:100%;height:100%;max-width:none}
-.door>img{position:absolute;inset:0}
-.leaf{position:absolute;top:12.199%;height:87.801%;transform-style:preserve-3d;backface-visibility:visible}
-.leaf.l{left:11.07%;width:39%;transform-origin:left center}.leaf.r{left:50.07%;width:38.9%;transform-origin:right center}
-.glow{position:absolute;left:11.07%;width:77.9%;top:12.199%;height:87.8%;border-radius:50% 50% 0 0/26.5% 26.5% 0 0;transform:translateZ(-300px) scale(1.27);background:radial-gradient(ellipse at 50% 62%,#fff6e8,#ffb27d 35%,#ff5a1f 70%,#8a2604)}
-.lit{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;background:radial-gradient(circle at 50% 55%,#fff3e6,#ffb78a 45%,#ff5a1f)}
+.scene{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
+.lit{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;background:radial-gradient(circle at var(--lx,50%) var(--ly,50%),#fff3e6,#ffb78a 45%,#ff5a1f)}
 .lit i{position:absolute;inset:0;background:#FAFAF8;opacity:0}
 
-@media(prefers-reduced-motion:reduce){html[data-theme="9"] #home{height:auto}#home .pin{position:relative;height:auto;min-height:100vh;display:flex;flex-direction:column;padding:92px 0 2rem}#home .hero-content{position:static}.scene{position:relative;height:65vh}.lit{display:none}html[data-theme="9"] #about{margin-top:0}}
+@media(prefers-reduced-motion:reduce){html[data-theme="9"] #home{height:auto}#home .pin{position:relative;height:auto;min-height:100vh;display:flex;flex-direction:column;padding:92px 0 2rem}#home .hero-content{position:static}.scene{position:relative;height:60vh}.lit{display:none}html[data-theme="9"] #about{margin-top:0}}
 .ribbon{overflow:hidden;background:var(--o);padding:.8rem 0;white-space:nowrap}.ribbon div{display:inline-flex;animation:run 40s linear infinite}.ribbon b{color:#17181a;font-weight:600;padding:0 1.2rem}.ribbon b::after{content:"✦";margin-left:2.4rem}
 @keyframes run{to{transform:translateX(-50%)}}
 .w{transition:opacity .4s}
@@ -93,9 +87,6 @@ html[data-theme="9"] body main .section-title{font-size:clamp(1.8rem,5vw,3rem);l
 @media(orientation:landscape) and (max-height:600px){#home .hero-content{right:48%;top:84px}#home .hero-logo{width:min(34vw,30vh*1.7)}}
 /* menu items slide in; panel and button keep their original look */
 @media(max-width:1024px){#mainNav li,#mainNav>a{opacity:0;translate:0 14px;transition:opacity .2s,translate .2s}#mainNav.open li,#mainNav.open>a{opacity:1;translate:0 0;transition:opacity .35s calc(.08s + var(--i)*45ms),translate .45s cubic-bezier(.2,.8,.2,1) calc(.08s + var(--i)*45ms)}}
-/* door: cheaper to draw on phones */
-.door,.leaf{will-change:transform}
-@media(pointer:coarse){.door>.side:nth-of-type(-n+3){display:none}}
 /* course popup: nothing else animates behind it */
 body.popup :is(.strip div,.sea::before,.sea::after){animation-play-state:paused}
 #courseDialog{will-change:transform,opacity;-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -112,3 +103,5 @@ html[data-theme="9"] body .btn.hold{position:relative;overflow:hidden;cursor:poi
 .water{--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16'%3E%3Cpath d='M0 8Q30 0 60 8T120 8V16H0Z'/%3E%3C/svg%3E") 0 0/120px 16px repeat-x,linear-gradient(#000,#000) 0 15px/100% 100% no-repeat}
 @keyframes flow{to{transform:translate3d(-120px,0,0)}}
 html[data-theme="9"] body .btn.hold.ready{box-shadow:0 0 0 4px #ff5a1f66,0 14px 30px -6px #ff5a1f!important;scale:1.03}
+.credit{text-align:center;font-size:.75rem;opacity:.75;padding:0 1rem}.credit a{color:inherit;text-decoration:underline}
+html[data-theme="9"] #home.no3d{height:auto;min-height:100vh}#home.no3d .lit,#home.no3d .scene{display:none}#home.no3d .pin{position:relative}html[data-theme="9"] body #home.no3d+#about{margin-top:0}
