@@ -80,10 +80,8 @@
   ]
 }
 </script>
-<link rel="preload" as="image" href="images/curtain.webp">
 </head>
 <body>
-<div class="curtain" aria-hidden="true"></div>
 
 
   
@@ -128,6 +126,7 @@
       
   <!-- ============ HERO ============ -->
   <section class="hero" id="home">
+<div class="pin">
     <img
   src="images/dancer-silhouette.png"
   alt=""
@@ -159,37 +158,13 @@
   <span data-i18n="heroCta">Explore Courses</span>
 </a>
     </div>
-
-    <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
-      <span class="scroll-line"></span>
-      <span class="scroll-text">Scroll</span>
-    </a>
+  <div class="scene" aria-hidden="true"><div class="door"><div class="glow"></div><img class="side" src="images/door/side.webp" alt="" style="transform:translateZ(-15px)"><img class="side" src="images/door/side.webp" alt="" style="transform:translateZ(-12px)"><img class="side" src="images/door/side.webp" alt="" style="transform:translateZ(-9px)"><img class="side" src="images/door/side.webp" alt="" style="transform:translateZ(-6px)"><img class="side" src="images/door/side.webp" alt="" style="transform:translateZ(-3px)"><img src="images/door/frame.webp" alt=""><div class="leaf l"><img src="images/door/left.webp" alt=""></div><div class="leaf r"><img src="images/door/right.webp" alt=""></div></div></div>
+<div class="lit" aria-hidden="true"></div>
+</div>
   </section>
 
 
       
-  <!-- ============ STATS BAR ============ -->
-  <div class="stats-bar" id="statsBar">
-    <div class="section-inner stats-grid">
-      <div class="stat-item">
-        <span class="stat-number" data-count="15" data-suffix="+">0</span>
-        <span class="stat-label">Years of Legacy</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number" data-count="13" data-suffix="">0</span>
-        <span class="stat-label">Disciplines Taught</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number" data-count="1000" data-suffix="+">0</span>
-        <span class="stat-label">Students Trained</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number" data-count="50" data-suffix="+">0</span>
-        <span class="stat-label">Stage Performances</span>
-      </div>
-    </div>
-  </div>
-
   <!-- ============ ABOUT ============ -->
   <section class="about" id="about">
     <div class="section-inner about-grid">
@@ -218,6 +193,29 @@
         </div>
     </div>
   </section>
+
+  <!-- ============ STATS BAR ============ -->
+  <div class="stats-bar" id="statsBar">
+    <div class="section-inner stats-grid">
+      <div class="stat-item">
+        <span class="stat-number" data-count="15" data-suffix="+">0</span>
+        <span class="stat-label">Years of Legacy</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="13" data-suffix="">0</span>
+        <span class="stat-label">Disciplines Taught</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="1000" data-suffix="+">0</span>
+        <span class="stat-label">Students Trained</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="50" data-suffix="+">0</span>
+        <span class="stat-label">Stage Performances</span>
+      </div>
+    </div>
+  </div>
+
 
 <!-- ============ INTERACTIVE PIANO ============ -->
 <section class="academy-piano" id="piano">
