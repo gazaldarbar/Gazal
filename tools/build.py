@@ -30,7 +30,7 @@ for lang,path in (('ml',''),('en','en/')):
     gd=open('src/js/gallery-data.js',encoding='utf-8').read()
     g=json.loads(subprocess.check_output(['node','-e',gd+';process.stdout.write(JSON.stringify(galleryData))']))
     ld={'@context':'https://schema.org','@type':'ImageGallery','name':'Gazal Darbar Music and Dance Academy gallery','url':S+path,
-        'image':[{'@type':'ImageObject','contentUrl':S+m['src'],'thumbnailUrl':S+'images/thumbs/'+os.path.splitext(os.path.basename(m['src']))[0]+'.webp','name':m.get('alt') or m.get('caption'),'description':m.get('alt') or m.get('caption'),'creditText':'Gazal Darbar','creator':{'@type':'Organization','name':'Gazal Darbar Music and Dance Academy'},'copyrightNotice':'Gazal Darbar Music and Dance Academy'} for c in g.values() for m in c['images'] if os.path.exists(m['src'])]}
+        'image':[{'@type':'ImageObject','contentUrl':S+m['src'],'thumbnailUrl':S+'images/thumbs/'+os.path.splitext(os.path.basename(m['src']))[0]+'.webp','name':m.get('alt') or m.get('caption'),'description':m.get('alt') or m.get('caption'),'creditText':m.get('credit','Gazal Darbar'),**({} if m.get('credit') else {'creator':{'@type':'Organization','name':'Gazal Darbar Music and Dance Academy'},'copyrightNotice':'Gazal Darbar Music and Dance Academy'})} for c in g.values() for m in c['images'] if os.path.exists(m['src'])]}
     tag=d.new_tag('script',type='application/ld+json');tag.string=json.dumps(ld,ensure_ascii=False).replace('<','\\u003c');d.head.append(tag)
     os.makedirs(path or '.',exist_ok=True)
     open(path+'index.html','w',encoding='utf-8').write(str(d))

@@ -173,6 +173,86 @@ var galleryData = {
     "label": "Student Performances",
     "images": [
       {
+        "src": "images/gallery/student-performances/gazal-darbar-dance-school-classical-dance-group-thazhe-chelari.webp",
+        "caption": "Student Performances",
+        "alt": "Students performing a group classical dance on stage at Gazal Darbar dance school, Thazhe Chelari, Malappuram"
+      },
+      {
+        "src": "images/gallery/student-performances/gazal-darbar-dance-school-classical-dance-duet-thazhe-chelari.webp",
+        "caption": "Student Performances",
+        "alt": "Classical dance duet with hand gestures at Gazal Darbar dance school, Thazhe Chelari, Malappuram"
+      },
+      {
+        "src": "images/gallery/student-performances/gazal-darbar-dance-school-classical-dance-solo-pose-thazhe-chelari.webp",
+        "caption": "Student Performances",
+        "alt": "Solo classical dancer holding a pose at Gazal Darbar dance school, Thazhe Chelari, Malappuram"
+      },
+      {
+        "src": "images/gallery/student-performances/gazal-darbar-dance-school-classical-dance-duet-kneeling-thazhe-chelari.webp",
+        "caption": "Student Performances",
+        "alt": "Two classical dancers in a kneeling pose at Gazal Darbar dance school, Thazhe Chelari, Malappuram"
+      },
+      {
+        "src": "images/gallery/student-performances/gazal-darbar-dance-school-classical-dance-trio-thazhe-chelari.webp",
+        "caption": "Student Performances",
+        "alt": "Three young classical dancers on stage at Gazal Darbar dance school, Thazhe Chelari, Malappuram"
+      },
+      {
+        "src": "images/gallery/student-performances/gazal-darbar-dance-school-classical-dance-students-seated-thazhe-chelari.webp",
+        "caption": "Student Performances",
+        "alt": "Young classical dancers performing a floor sequence at Gazal Darbar dance school, Thazhe Chelari, Malappuram"
+      },
+      {
+        "src": "images/gallery/student-performances/gazal-darbar-dance-school-classical-dance-duet-stage-thazhe-chelari.webp",
+        "caption": "Student Performances",
+        "alt": "Classical dance duet on a decorated stage at Gazal Darbar dance school, Thazhe Chelari, Malappuram"
+      },
+      {
+        "src": "images/gallery/student-performances/gazal-darbar-dance-school-classical-dance-solo-seated-thazhe-chelari.webp",
+        "caption": "Student Performances",
+        "alt": "Classical dancer in a seated expression at Gazal Darbar dance school, Thazhe Chelari, Malappuram"
+      },
+      {
+        "src": "images/gallery/student-performances/gazal-darbar-dance-school-classical-dance-solo-thazhe-chelari.webp",
+        "caption": "Student Performances",
+        "alt": "Solo classical dance performance at Gazal Darbar dance school, Thazhe Chelari, Malappuram"
+      },
+      {
+        "src": "images/gallery/student-performances/gazal-darbar-dance-school-young-classical-dancer-thazhe-chelari.webp",
+        "caption": "Student Performances",
+        "alt": "Young student performing classical dance at Gazal Darbar dance school, Thazhe Chelari, Malappuram"
+      },
+      {
+        "src": "images/gallery/student-performances/gazal-darbar-dance-school-male-classical-dancer-thazhe-chelari.webp",
+        "caption": "Student Performances",
+        "alt": "Male classical dancer performing on stage at Gazal Darbar dance school, Thazhe Chelari, Malappuram"
+      },
+      {
+        "src": "images/gallery/student-performances/gazal-darbar-dance-school-classical-dance-women-duo-thazhe-chelari.webp",
+        "caption": "Student Performances",
+        "alt": "Two women performing classical dance at Gazal Darbar dance school, Thazhe Chelari, Malappuram"
+      },
+      {
+        "src": "images/gallery/student-performances/gazal-darbar-dance-school-classical-dancers-group-pose-thazhe-chelari.webp",
+        "caption": "Student Performances",
+        "alt": "Dancers in costume posing in a line before the programme at Gazal Darbar dance school, Thazhe Chelari, Malappuram"
+      },
+      {
+        "src": "images/gallery/student-performances/gazal-darbar-dance-school-young-dancers-in-costume-thazhe-chelari.webp",
+        "caption": "Student Performances",
+        "alt": "Two young dancers in classical dance costume at Gazal Darbar dance school, Thazhe Chelari, Malappuram"
+      },
+      {
+        "src": "images/gallery/student-performances/gazal-darbar-music-school-tabla-ensemble-thazhe-chelari.webp",
+        "caption": "Student Performances",
+        "alt": "Tabla ensemble of four players at Gazal Darbar music school, Thazhe Chelari, Malappuram"
+      },
+      {
+        "src": "images/gallery/student-performances/gazal-darbar-music-school-harmonium-tabla-concert-thazhe-chelari.webp",
+        "caption": "Student Performances",
+        "alt": "Harmonium, vocal and tabla concert at Gazal Darbar music school, Thazhe Chelari, Malappuram"
+      },
+      {
         "src": "images/gallery/student-performances/gazal-darbar-music-school-group-song-thazhe-chelari.webp",
         "caption": "Student Performances",
         "alt": "Students singing a group song on stage at Gazal Darbar music school, Thazhe Chelari, Malappuram"
