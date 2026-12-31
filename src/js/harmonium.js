@@ -15,7 +15,10 @@ void main(){float k=floor(m+.5);
  if(k>6.5){vec2 q=(w.xz-vec2(-.3,0.))/vec2(1.9,3.);float s=(1.-smoothstep(.2,1.,length(q)))*.55*alpha;gl_FragColor=vec4(0.,0.,0.,s);return;}
  vec3 N=normalize(n),V=normalize(E-w);if(dot(N,V)<0.)N=-N;
  vec3 base=vec3(.9,.87,.8);float gloss=.35;
- if(k==1.||k==5.){base=texture2D(T,u).rgb*1.12;gloss=.55;}
+ float g1=fract(sin(dot(floor(w.xz*210.+w.y*90.),vec2(12.9898,78.233)))*43758.5453);
+ if(k==1.||k==5.){base=texture2D(T,u).rgb;gloss=.7;N=normalize(N+(base.r-.33)*vec3(.0,.06,.05));}
+ if(k<.5)base*=.96+.05*sin(w.z*37.)+.03*g1;
+ if(k==3.||k==4.)gloss=1.;
  if(k==2.){base=vec3(.045);gloss=.6;}
  if(k==3.||k==4.){base=vec3(.78,.79,.82);gloss=1.;}
  if(k==6.){base=vec3(.16,.07,.04);}
@@ -23,7 +26,11 @@ void main(){float k=floor(m+.5);
  float dif=max(dot(N,L),0.),fill=max(dot(N,normalize(vec3(.3,.2,-.9))),0.);
  vec3 c=base*(.34+.82*dif*vec3(1.,.95,.88)+.22*fill);
  c+=pow(max(dot(N,H),0.),mix(18.,80.,gloss))*gloss*.6;
- c+=smoothstep(.1,.9,r.y)*gloss*.16*vec3(1.,.93,.85);
+ float soft=smoothstep(.55,.62,r.y)*smoothstep(.95,.8,r.y)*smoothstep(.75,.2,abs(r.z-.15));
+ float strip=smoothstep(.86,.95,dot(r,normalize(vec3(.7,.3,-.65))));
+ c+=(soft*.3+strip*.22+smoothstep(-.2,1.,r.y)*.06)*gloss*vec3(1.,.94,.86);
+ if(k==3.||k==4.)c=mix(c,vec3(.16,.15,.16)+vec3(.85,.86,.9)*smoothstep(-.1,.8,r.y)+vec3(.5,.2,.05)*smoothstep(0.,-.8,r.y)+strip*.6,.55)+(g1-.5)*.03;
+ c*=mix(.62,1.,smoothstep(.16,.75,w.y));
  c+=pow(1.-max(dot(N,V),0.),2.5)*vec3(1.,.36,.12)*.55;
  c+=hit*vec3(1.,.38,.08)*1.1;
  float g=glow*exp(-2.2*length((w-vec3(-.66,1.6,0.))*vec3(1.6,1.6,.42)));
@@ -58,7 +65,7 @@ function view(az,el,dist,t){var e=[t[0]+dist*Math.cos(el)*Math.cos(az),t[1]+dist
 function project(m,q){var c=[0,1,3].map(function(r){return m[r]*q[0]+m[4+r]*q[1]+m[8+r]*q[2]+m[12+r]});return[c[0]/c[2],c[1]/c[2]]}
 /* scale and place the instrument so it fits its space on any screen */
 function fitTo(m){var x0=9,x1=-9,y0=9,y1=-9;[-1.3,.67].forEach(function(x){[.16,1.89].forEach(function(y){[-2.25,2.25].forEach(function(z){var q=project(m,[x,y,z]);x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])})})});
- var k=Math.min(box.w/W*2/(x1-x0),box.h/H*2/(y1-y0));return[(box.x/W*2-1)-k*(x0+x1)/2,(1-box.y/H*2)-k*(y0+y1)/2,k]}
+ var k=.9*Math.min(box.w/W*2/(x1-x0),box.h/H*2/(y1-y0));return[(box.x/W*2-1)-k*(x0+x1)/2,(1-box.y/H*2)-k*(y0+y1)/2,k]}
 function size(){W=pin.clientWidth;H=pin.clientHeight;var r=Math.min(devicePixelRatio||1,2,Math.sqrt(1600000/(W*H)));cv.width=W*r;cv.height=H*r;
  var below=calm?0:copy.offsetTop+line.offsetTop+line.offsetHeight+24,room=H-below-24;
  box={x:W/2,y:below+room/2,w:Math.min(W*.96,900),h:Math.min(room,H*.56)};
@@ -70,8 +77,8 @@ function frame(now){raf=0;if(!ready)return;t0=t0||now;var dt=Math.min(50,now-(la
  p+=(want-p)*(1-Math.exp(-dt/90));if(Math.abs(want-p)<.0004)p=want;
  var key=p.toFixed(4)+intro.toFixed(3)+mx.toFixed(2)+cv.width;
  if(key!==was){was=key;
-  var turn=seg(0,.26),play=clamp((p-.18)/.24),pull=clamp((p-.14)/.2),dive=seg(.4,.66),into=seg(.46,.68),light=seg(.54,.66),done=seg(.64,.74),gone=seg(.01,.14);
-  var portrait=W<H,az=mix(portrait?.95:.7,portrait?.5:.12,turn)+(1-intro)*.75+mx*.09*(1-turn)-dive*(portrait?.5:.12),el=mix(.42,.6,turn)+dive*.75,
+  var turn=seg(0,.26),play=clamp((p-.18)/.24),pull=clamp((p-.14)/.2),dive=seg(.4,.66),into=seg(.46,.68),light=seg(.54,.66),done=seg(.64,.74),gone=seg(.46,.58);
+  var portrait=W<H,az=-(mix(portrait?.95:.7,portrait?.5:.12,turn)+(1-intro)*.75-dive*(portrait?.5:.12))+mx*.09*(1-turn),el=mix(.42,.6,turn)+dive*.75,
    G=[-.66,1.74,0],c0=[-.3,1,0],tg=[mix(c0[0],G[0],dive),mix(c0[1],G[1],dive),0],dist=mix(12,.34,Math.pow(into,.7)),v=view(az,el,dist,tg),
    rest=view(az,el,12,c0),f=fitTo(rest.m),k=1-dive,F=[f[0]*k,f[1]*k-(1-intro)*.35,mix(1,f[2],k)*(.8+.2*intro)];
   if(done<1){gl.viewport(0,0,cv.width,cv.height);gl.clear(16640);
@@ -82,7 +89,7 @@ function frame(now){raf=0;if(!ready)return;t0=t0||now;var dt=Math.min(50,now-(la
   cv.style.visibility=done<1?'visible':'hidden';
   var g=project(v.m,G);lit.style.setProperty('--lx',(g[0]*F[2]+F[0]+1)*50+'%');lit.style.setProperty('--ly',(1-g[1]*F[2]-F[1])*50+'%');
   lit.style.opacity=light;white.style.opacity=done;
-  copy.style.opacity=1-gone;copy.style.transform='translate3d(0,'+(-gone*110)+'px,0)';copy.style.visibility=gone>.98?'hidden':'visible'}
+  copy.style.opacity=1-gone;copy.style.transform='translate3d(0,'+(-gone*60)+'px,0)';copy.style.visibility=gone>.98?'hidden':'visible'}
  run()}
 function run(){if(!raf&&seen&&!calm)raf=requestAnimationFrame(frame);else if(calm&&!raf)raf=requestAnimationFrame(frame)}
 new IntersectionObserver(function(es){seen=es[0].isIntersecting;last=0;was='';run()}).observe(home);

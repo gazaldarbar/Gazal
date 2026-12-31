@@ -12,26 +12,30 @@ $$('.chips').forEach(function(box){var pill=el('span','pill');pill.setAttribute(
  new MutationObserver(place).observe(box,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});new ResizeObserver(place).observe(box);place()});
 /* menu items slide in one by one */
 $$('#mainNav li,#mainNav>a').forEach(function(a,i){a.style.setProperty('--i',i)});
-/* confetti on arriving through the door */
+/* confetti: falls from the top and settles on the bottom edge */
 var armed=true,title=$('#about .section-title');
 addEventListener('scroll',function(){if(scrollY<innerHeight*.5){armed=true;return}
  if(!armed||still)return;var r=title.getBoundingClientRect();if(r.top>innerHeight*.7||r.bottom<0)return;armed=false;
- var c=el('canvas','confetti'),g=c.getContext('2d'),W=innerWidth,H=innerHeight,k=Math.min(devicePixelRatio||1,1.5),n=W<700?110:200,
- col=['#FF5A1F','#FFC400','#FF2D75','#7B4DFF','#00B8D9','#2EC76B','#FF8A3D','#2B2D31'],bits=[],i,start,last,z=W<700?1:1.3;
- c.width=W*k;c.height=H*k;
- for(i=0;i<n;i++){var left=i%2;bits.push({x:left?-10:W+10,y:H*(.55+Math.random()*.2),vx:(left?1:-1)*W*(.3+Math.random()*1.9),vy:-H*(.5+Math.random()*1.5),a:Math.random()*6,s:(3+Math.random()*5)*(Math.random()*.4+.8),w:(Math.random()*2+1)*3,c:col[i%8],round:i%5===0})}
- d.body.appendChild(c);
- function f(now){start=start||now;var dt=Math.min(.033,(now-(last||now))/1000),age=(now-start)/1000,drag=Math.exp(-2.1*dt);last=now;
-  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.globalAlpha=Math.max(0,Math.min(1,(3.4-age)/1.1));
-  for(var i=0;i<n;i++){var b=bits[i];b.vx*=drag;b.vy=b.vy*drag+H*1.05*dt;b.x+=b.vx*dt+Math.sin(age*3+b.a)*.6;b.y+=b.vy*dt;b.a+=b.w*dt;
-   var cs=Math.cos(b.a)*k,sn=Math.sin(b.a)*k,flip=Math.cos(b.a*1.6),m=b.s*z*3;g.setTransform(cs,sn,-sn*flip,cs*flip,b.x*k,b.y*k);g.fillStyle=b.c;
-   if(b.round){g.beginPath();g.arc(0,0,m*.32,0,6.3);g.fill()}else g.fillRect(-m/2,-m*.3,m,m*.6)}
-  if(age<3.4)requestAnimationFrame(f);else c.remove()}
- requestAnimationFrame(f)},{passive:true});
+ var W=innerWidth,H=innerHeight,k=Math.min(devicePixelRatio||1,1.5),n=W<700?150:280,startY=scrollY,
+ col=['#FF5A1F','#FF7A4A','#FF9A6B','#2B2D31','#6B6E75','#E8531C'],bits=[],i,last,begin,left=n,cols=Math.ceil(W/8),heap=new Array(cols).fill(0);
+ function layer(){var c=el('canvas','confetti');c.width=W*k;c.height=H*k;d.body.appendChild(c);return c}
+ var pile=layer(),air=layer(),pg=pile.getContext('2d'),g=air.getContext('2d');
+ for(i=0;i<n;i++)bits.push({x:Math.random()*W,y:-20-Math.random()*H*.9,v:150+Math.random()*170,a:Math.random()*6,w:(Math.random()*2-1)*6,s:7+Math.random()*7,c:col[i%6]});
+ function draw(ctx,b,flat){var cs=Math.cos(b.a)*k,sn=Math.sin(b.a)*k,f=flat?1:Math.cos(b.a*1.7);ctx.setTransform(cs,sn,-sn*f,cs*f,b.x*k,b.y*k);ctx.fillStyle=b.c;ctx.fillRect(-b.s/2,-b.s*.3,b.s,b.s*.6)}
+ function step(now){begin=begin||now;var dt=Math.min(.033,(now-(last||now))/1000),age=(now-begin)/1000;last=now;
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,air.width,air.height);
+  for(var i=0;i<n;i++){var b=bits[i];if(b.done)continue;b.y+=b.v*dt*(H/700);b.x+=Math.sin(age*2.4+b.a)*22*dt;b.a+=b.w*dt;
+   var c=Math.max(0,Math.min(cols-1,b.x/8|0)),floor=H-3-heap[c];
+   if(b.y>=floor){b.done=true;left--;b.y=floor;b.a=(Math.random()-.5)*.7;draw(pg,b,true);for(var j=c-1;j<=c+1;j++)if(j>=0&&j<cols)heap[j]+=j===c?2.6:1.1}else draw(g,b)}
+  if(left&&age<12)requestAnimationFrame(step);else air.remove()}
+ requestAnimationFrame(step);
+ /* the pile clears once you read on */
+ function clear(){if(Math.abs(scrollY-startY)<H*.9)return;removeEventListener('scroll',clear);n=0;left=0;pile.style.opacity=air.style.opacity=0;setTimeout(function(){pile.remove();air.remove()},700)}
+ addEventListener('scroll',clear,{passive:true})},{passive:true});
 /* hold to confirm: call, email, WhatsApp, with rising water */
 $$('#contact .contact-buttons a').forEach(function(btn){
  var url=btn.getAttribute('href'),name=url.indexOf('tel:')===0?'call_click':url.indexOf('mailto:')===0?'email_click':'whatsapp_click',timer,ready;
- ['href','target','rel'].forEach(function(a){btn.removeAttribute(a)});btn.setAttribute('role','button');btn.tabIndex=0;btn.classList.add('hold');
+ var link=btn;btn=el('button',link.className+' hold',link.innerHTML);btn.type='button';link.replaceWith(btn);
  btn.insertBefore(el('span','water','<i></i><i></i>'),btn.firstChild);
  function go(){gtag('event',name,{link_url:url,transport_type:'beacon'});if(name==='whatsapp_click')window.open(url,'_blank','noopener');else location.href=url}
  function reset(){clearTimeout(timer);ready=false;btn.classList.remove('holding','ready')}

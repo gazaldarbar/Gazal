@@ -105,3 +105,9 @@ html[data-theme="9"] body .btn.hold{position:relative;overflow:hidden;cursor:poi
 html[data-theme="9"] body .btn.hold.ready{box-shadow:0 0 0 4px #ff5a1f66,0 14px 30px -6px #ff5a1f!important;scale:1.03}
 .credit{text-align:center;font-size:.75rem;opacity:.75;padding:0 1rem}.credit a{color:inherit;text-decoration:underline}
 html[data-theme="9"] #home.no3d{height:auto;min-height:100vh}#home.no3d .lit,#home.no3d .scene{display:none}#home.no3d .pin{position:relative}html[data-theme="9"] body #home.no3d+#about{margin-top:0}
+/* filtered cards stay hidden */
+html[data-theme] body [hidden]{display:none!important}
+/* footer small print: readable */
+html[data-theme="9"] .site-footer :is(p,p span,summary){color:#d0d2d6!important;opacity:1!important}
+.confetti{transition:opacity .6s}
+.g-grid button.wide{width:100%;max-width:510px;aspect-ratio:16/9}.g-grid button.wide img[alt*=academy]{object-position:center}
