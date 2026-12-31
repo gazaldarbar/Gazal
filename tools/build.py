@@ -35,7 +35,7 @@ for lang,path in (('ml',''),('en','en/')):
     os.makedirs(path or '.',exist_ok=True)
     open(path+'index.html','w',encoding='utf-8').write(str(d))
 os.makedirs('assets',exist_ok=True)
-js=['gallery-data','main','scroll','ui','interactive-piano','interactive-tabla','interactive-guitar','fx','harmonium','ux']
+js=['gallery-data','main','scroll','ui','interactive-piano','interactive-tabla','fx','harmonium','ux','features']
 open('/tmp/app.js','w').write('\n;'.join(open(f'src/js/{n}.js',encoding='utf-8').read() for n in js))
 open('/tmp/app.css','w').write(open('src/css/fonts.css').read()+open('src/css/base.css').read()+open('src/css/design.css').read()+open('src/css/theme.css').read())
 import shutil;shutil.copy('/tmp/app.css','src/.bundle.css')

@@ -11,7 +11,6 @@ var loaded;function load(){if(loaded)return;loaded=1;files.forEach(function(n){w
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}})},{threshold:.1});
 $$('.reveal-word,.eyebrow,.section-title,.stat-item').forEach(function(e){if(!e.classList.contains('reveal-word'))e.classList.add('rise');io.observe(e)});
 /* counters */
-var st=$('#statsBar');new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();$$('.stat-number').forEach(function(el){var s;requestAnimationFrame(function f(t){s=s||t;var p=Math.min((t-s)/1600,1);el.textContent=Math.round(+el.dataset.count*(1-Math.pow(1-p,3)))+el.dataset.suffix;if(p<1)requestAnimationFrame(f)})})}).observe(st);
 function press(g,fn){$('#'+g).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',c===b)});fn(b.dataset.f)})}
 press('courseChips',function(f){$$('.course-card').forEach(function(c){c.hidden=f!=='all'&&c.dataset.cat!==f;c.classList.add('in-view')})});
 /* course popup */
@@ -32,7 +31,7 @@ cd.addEventListener('close',function(){d_body.classList.remove('popup');if(from)
 var all=[];Object.keys(galleryData).forEach(function(k){galleryData[k].images.forEach(function(m){all.push({k:k,m:m})})});
 var grid=$('#galleryGrid'),chips=$('#galleryChips'),list=all,n=0,lb=$('#lightbox'),img=$('img',lb),range=$('input',lb);
 function thumb(s){return R+'images/thumbs/'+s.split('/').pop().replace(/\.\w+$/,'.webp')}
-all.forEach(function(x){var b=document.createElement('button'),p=new Image();b.type='button';p.loading='lazy';p.src=thumb(x.m.src);p.onerror=function(){p.onerror=null;p.src=R+x.m.src};p.alt=x.m.alt||x.m.caption;b.title=p.alt;x.b=b;p.onload=function(){if(p.naturalWidth>p.naturalHeight)b.classList.add('wide')};b.appendChild(p);b.onclick=function(){origin=b;go(list.indexOf(x));lb.showModal();if(!still&&img.animate)requestAnimationFrame(grow)};grid.appendChild(b)});
+all.forEach(function(x){var b=document.createElement('button'),p=new Image();b.type='button';p.loading='lazy';p.src=thumb(x.m.src);p.onerror=function(){p.onerror=null;p.src=R+x.m.src};p.alt=x.m.alt||x.m.caption;p.width=420;p.height=560;b.title=p.alt;x.b=b;p.onload=function(){if(p.naturalWidth>p.naturalHeight)b.classList.add('wide')};b.appendChild(p);b.onclick=function(){origin=b;go(list.indexOf(x));lb.showModal();if(!still&&img.animate)requestAnimationFrame(grow)};grid.appendChild(b)});
 function render(f){list=f==='all'?all:all.filter(function(x){return x.k===f});all.forEach(function(x){x.b.hidden=f!=='all'&&x.k!==f})}
 Object.keys(galleryData).filter(function(k){return galleryData[k].images.length}).sort(function(a,b){return (b==='studentPerformances')-(a==='studentPerformances')}).concat('all').forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.f=k;b.textContent=k==='all'?'All':galleryData[k].label;b.setAttribute('aria-pressed',chips.children.length===0);chips.appendChild(b)});
 press('galleryChips',render);render(chips.firstChild.dataset.f);

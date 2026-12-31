@@ -4,11 +4,11 @@ function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
 /* gallery film strip: runs by itself */
 var st=el('div','strip'),row=el('div');st.setAttribute('aria-hidden','true');
 new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();
-for(var j=0;j<2;j++)galleryData.classes.images.slice(0,10).forEach(function(m){var i=new Image();i.alt='';i.width=120;i.src=R+'images/thumbs/'+m.src.split('/').pop().replace(/\.\w+$/,'.webp');row.appendChild(i)})},{rootMargin:'700px'}).observe(document.getElementById('gallery'));
+for(var j=0;j<2;j++)galleryData.classes.images.slice(0,10).forEach(function(m){var i=new Image();i.alt='';i.width=120;i.height=180;i.src=R+'images/thumbs/'+m.src.split('/').pop().replace(/\.\w+$/,'.webp');row.appendChild(i)})},{rootMargin:'700px'}).observe(document.getElementById('gallery'));
 st.appendChild(row);document.getElementById('galleryChips').before(st);
 /* sound waves under each instrument */
 ['piano','interactive-tabla','guitar'].forEach(function(id){var s=document.getElementById(id),q=el('div','eq');q.setAttribute('aria-hidden','true');for(var i=0;i<24;i++)q.appendChild(el('i'));s.firstElementChild.appendChild(q);
- s.addEventListener('pointerdown',function(e){if(!e.target.closest('button'))return;[].forEach.call(q.children,function(b,i){b.animate([{transform:'scaleY(.08)'},{transform:'scaleY('+(.25+Math.random()*.75)+')'},{transform:'scaleY(.08)'}],{duration:700,delay:Math.abs(i-12)*18,easing:'ease-out'})})},true)});
+ s.addEventListener('pointerdown',function(e){if(!e.target.closest('button,#academyGuitar'))return;[].forEach.call(q.children,function(b,i){b.animate([{transform:'scaleY(.08)'},{transform:'scaleY('+(.25+Math.random()*.75)+')'},{transform:'scaleY(.08)'}],{duration:700,delay:Math.abs(i-12)*18,easing:'ease-out'})})},true)});
 /* spotlight + tilt */
 if(!still)document.querySelectorAll('.course-card').forEach(function(c){
  function move(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--x',x*100+'%');c.style.setProperty('--y',y*100+'%');c.style.setProperty('--ry',(x-.5)*8+'deg');c.style.setProperty('--rx',(.5-y)*8+'deg')}
