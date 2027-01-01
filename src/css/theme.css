@@ -116,7 +116,7 @@ html[data-theme="9"] .site-footer :is(p,p span,summary){color:#d0d2d6!important;
 .amb canvas{position:absolute;inset:0;width:100%;height:100%}
 .beam{position:absolute;left:50%;top:-6%;width:min(150vw,900px);height:92%;margin-left:calc(min(150vw,900px)/-2);transform-origin:50% 0;
  background:conic-gradient(from 148deg at 50% 0,#0000,#ffd9b00a 12deg,#ffd9b024 32deg,#ffd9b00a 52deg,#0000 64deg);-webkit-mask:linear-gradient(#000 30%,#0000 96%);mask:linear-gradient(#000 30%,#0000 96%);animation:sway 11s ease-in-out infinite alternate}
-.amb::after{content:"";position:absolute;left:var(--hx,50%);top:var(--hy,66%);width:120vmin;height:70vmin;transform:translate(-50%,-42%);background:radial-gradient(closest-side,#ff7a3a24,#ff5a1f0d 55%,#0000)}
+.amb s{position:absolute;left:0;top:0;width:120vmin;height:70vmin;margin:-29vmin 0 0 -60vmin;background:radial-gradient(closest-side,#ff7a3a24,#ff5a1f0d 55%,#0000)}
 .amb i{position:absolute;border-radius:50%;background:radial-gradient(closest-side,#ffb06a66,#ff7a3a2b 55%,#0000);animation:lamp var(--d) ease-in-out var(--w) infinite alternate}
 .amb i:nth-of-type(1){left:8%;top:30%;width:150px;height:150px;margin:-75px;--d:13s;--w:0s}
 .amb i:nth-of-type(2){left:82%;top:24%;width:120px;height:120px;margin:-60px;--d:17s;--w:-4s}
@@ -129,9 +129,9 @@ html[data-theme="9"] .site-footer :is(p,p span,summary){color:#d0d2d6!important;
 @keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
 #home.no3d .amb{display:none}
 
-.chord{position:absolute;z-index:3;border:0;padding:0;background:none;border-radius:40%;cursor:pointer}
-.chord i{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#fff;opacity:.7;box-shadow:0 0 0 0 #ff7a3a;animation:hint 2.2s ease-out 3}.chord.used i{display:none}
-@keyframes hint{0%{transform:scale(.7);box-shadow:0 0 0 0 #ff7a3acc}100%{transform:scale(1);box-shadow:0 0 0 26px #ff7a3a00}}
+.chord{position:absolute;left:0;top:0;width:180px;height:110px;transform-origin:50% 50%;z-index:3;border:0;padding:0;background:none;border-radius:40%;cursor:pointer}
+.chord i{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#fff;opacity:.7;animation:hint 2.2s ease-out 3}.chord i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #ff7a3a;animation:ringout 2.2s ease-out 3;opacity:0}.chord.used i{display:none}
+@keyframes hint{0%{transform:scale(.7)}100%{transform:scale(1)}}@keyframes ringout{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(3.6)}}
 .about-photos{position:relative;margin:2rem auto 0;width:min(100%,340px);aspect-ratio:3/4;border-radius:26px;overflow:hidden;box-shadow:0 24px 50px -18px #00000066}
 .about-photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.08;transition:opacity .9s,scale 2.4s}.about-photos img.on{opacity:1;scale:1}
 @media(min-width:900px){html[data-theme="9"] #about .about-grid{display:grid!important;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:3rem;align-items:start;max-width:1200px;margin-inline:auto}.about-photos{position:sticky;top:130px;margin:0;width:100%;max-width:420px}}
@@ -154,3 +154,29 @@ dialog.story img{width:100%;height:100%;object-fit:contain;touch-action:none}
 .story .bars{position:absolute;z-index:2;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));height:4px;border-radius:4px;background:#ffffff40;overflow:hidden}.story .bars i{display:block;height:100%;background:#FF5A1F;transform-origin:left}
 .story .x{position:absolute;z-index:2;right:8px;top:28px}
 @media(prefers-reduced-motion:reduce){.chord i{animation:none}}
+
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.odo .sr{height:1px}
+.scene.arrive{animation:arrive 1.3s cubic-bezier(.16,1,.3,1) both}@keyframes arrive{from{opacity:0;transform:translate3d(0,48px,0) scale(.86)}}
+.paused,.paused *,.paused::before,.paused::after{animation-play-state:paused!important}
+/* lights down, spotlight up */
+.staged{position:relative;overflow:clip}
+.veil{position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none;transition:opacity .7s .7s}
+.veil::before{content:"";position:absolute;left:50%;top:46%;width:240vmax;height:240vmax;margin:-120vmax;background:radial-gradient(circle closest-side,#0000 0 17%,#000000b0 24%,#08080af2 34%);transform:scale(.12);transition:transform 1.5s cubic-bezier(.6,0,.2,1)}
+.veil::after{content:"";position:absolute;inset:0;background:conic-gradient(from 155deg at 50% -8%,#0000,#ffd9b033 25deg,#0000 50deg);opacity:1}
+.spot-on .veil{opacity:0}.spot-on .veil::before{transform:scale(2.6)}
+/* concert ticket popup */
+html[data-theme="9"] #courseDialog{background:#fbf5ea!important;color:#2B2D31;border:0!important;border-radius:22px;overflow-x:hidden;border-top:8px solid #FF5A1F!important;box-shadow:0 30px 70px -20px #000c!important}
+#courseDialog h2{color:#2B2D31!important;text-align:center;margin:.2rem 0}
+#courseDialog p{position:relative;color:#46484d!important;padding-bottom:1.6rem;margin-bottom:1.4rem;border-bottom:2px dashed #2B2D3155}
+#courseDialog p::before,#courseDialog p::after{content:"";position:absolute;bottom:-14px;width:26px;height:26px;border-radius:50%;background:#0b0b0c}
+#courseDialog p::before{left:calc(-1.2rem - 13px)}#courseDialog p::after{right:calc(-1.2rem - 13px)}
+#courseDialog .btn{display:flex;justify-content:center}
+#courseDialog .btn+*,#courseDialog::after{content:"";display:block;height:34px;margin:1rem auto 0;width:72%;opacity:.55;background:repeating-linear-gradient(90deg,#2B2D31 0 2px,#0000 2px 5px,#2B2D31 5px 9px,#0000 9px 11px,#2B2D31 11px 12px,#0000 12px 17px)}
+#courseDialog:not([open])::after{display:none}
+#courseDialog .x{color:#2B2D31!important}
+#courseDialog img+h2{margin-top:.4rem}
+/* photo fly-through */
+.fly{height:320vh;background:#232529}.fly>div{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(circle,#ff5a1f1f,#0000 55%)}
+.fly img{position:absolute;left:50%;top:50%;width:min(64vw,520px);height:auto;max-height:52vh;object-fit:cover;border-radius:16px;opacity:0;box-shadow:0 24px 60px #000a;will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){.fly,.veil{display:none}}
+.still{position:absolute;z-index:2;height:auto;max-width:none;pointer-events:none}.still.arrive{animation:arrive 1.3s cubic-bezier(.16,1,.3,1) both}

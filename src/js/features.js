@@ -14,7 +14,7 @@ if(grid&&pics.length){fig.innerHTML='';pics.forEach(function(m){var i=new Image(
 function show(n){if(n===cur)return;cur=n;shots.forEach(function(i,k){i.classList.toggle('on',k===n)})}show(0);
 
 /* numbers roll like a stage counter */
-$$('.stat-number').forEach(function(s){var text=s.dataset.count+s.dataset.suffix;s.textContent='';s.setAttribute('aria-label',text);s.classList.add('odo');
+$$('.stat-number').forEach(function(s){var text=s.dataset.count+s.dataset.suffix;s.textContent='';s.classList.add('odo');var sr=el('span','sr');sr.textContent=text;s.appendChild(sr);
  text.split('').forEach(function(c,i){var col=el('span');col.setAttribute('aria-hidden','true');if(/\d/.test(c)){var roll=el('b');roll.innerHTML='0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9';roll.style.transitionDelay=i*90+'ms';roll.dataset.n=10+ +c;col.appendChild(roll)}else col.textContent=c;s.appendChild(col)})});
 var bar=$('#statsBar');if(bar)seen(bar,function(v){if(v)$$('.odo b').forEach(function(b){b.style.transform='translateY(-'+b.dataset.n+'em)'})});
 
@@ -63,4 +63,27 @@ if(list.length&&chips){var open=el('button','story-open');open.type='button';ope
  img.addEventListener('pointerup',function(e){anim.play();var dy=e.clientY-y0;if(dy>90)return dl.close();if(Date.now()-at<300){var dx=e.clientX-x0;go(n+(dx>50?-1:dx<-50?1:e.clientX<innerWidth/3?-1:1))}});
  img.addEventListener('pointercancel',function(){anim.play()});
  dl.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(n+1);if(e.key==='ArrowLeft')go(n-1)})}
+})();
+/* lights down, spotlight up on each instrument; photo fly-through */
+(function(){
+var d=document,R=d.documentElement.dataset.root||'';
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+['piano','interactive-tabla','guitar'].forEach(function(id){var s=d.getElementById(id);if(!s)return;var v=d.createElement('div');v.className='veil';v.setAttribute('aria-hidden','true');s.appendChild(v);s.classList.add('staged');
+ new IntersectionObserver(function(es){var e=es[0];if(e.intersectionRect.height>Math.min(innerHeight,e.boundingClientRect.height)*.4)s.classList.add('spot-on');else if(!e.isIntersecting)s.classList.remove('spot-on')},{threshold:[0,.1,.2,.3,.4,.5]}).observe(s)});
+/* photos float towards you while you scroll */
+var gal=d.getElementById('gallery'),list=(galleryData.studentPerformances||{}).images||[];
+if(gal&&list.length>7){var fly=d.createElement('div'),stage=d.createElement('div'),cards=[];fly.className='fly';fly.setAttribute('aria-hidden','true');fly.appendChild(stage);
+ var at=[[-.27,-.2],[.26,.14],[-.2,.24],[.24,-.24],[-.3,.02],[.3,-.02],[0,-.28],[.02,.26],[-.24,-.14]];
+ [0,1,6,20,23,4,26,31,35].forEach(function(n,i){var m=list[n%list.length],im=new Image(800,450);im.alt='';im.dataset.src=R+'images/thumbs/'+m.src.split('/').pop();stage.appendChild(im);cards.push(im)});
+ gal.before(fly);
+ var near=false,busy=0;
+ var frame=function(){busy=0;var r=fly.getBoundingClientRect(),H=innerHeight,W=stage.clientWidth,h=stage.clientHeight,p=Math.max(0,Math.min(1,-r.top/(r.height-H)));
+  cards.forEach(function(c,i){var z=p*(cards.length+1.6)-i*.9,s=.18+Math.pow(Math.max(0,z),2)*.2,o=z<=0?0:Math.min(1,z*1.4,(3.1-z)*1.6);
+   c.style.opacity=Math.max(0,o);if(o>0)c.style.transform='translate3d(-50%,-50%,0) translate3d('+at[i][0]*W*(.5+s*.8)+'px,'+at[i][1]*h*(.5+s*.8)+'px,0) scale('+s+')';c.style.zIndex=Math.round(z*10)})};
+ var tick=function(){if(near&&!busy)busy=requestAnimationFrame(frame)};
+ new IntersectionObserver(function(es){near=es[0].isIntersecting;if(near){cards.forEach(function(c){if(!c.src)c.src=c.dataset.src});tick()}},{rootMargin:'300px'}).observe(fly);
+ addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick)}
+/* rest moving decorations while they are off screen */
+var rest=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('paused',!e.isIntersecting)})});
+setTimeout(function(){[].forEach.call(d.querySelectorAll('.sea,.strip,.amb'),function(e){rest.observe(e)})},300);
 })();

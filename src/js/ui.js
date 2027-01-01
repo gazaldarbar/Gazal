@@ -52,6 +52,6 @@ var f=$('iframe[data-lazy]');new IntersectionObserver(function(es,o){if(es[0].is
 /* analytics: loads on first interaction or after 4s */
 window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-WPE80Q5V52');
 var ga;function start(){if(ga)return;ga=document.createElement('script');ga.src='https://www.googletagmanager.com/gtag/js?id=G-WPE80Q5V52';document.head.appendChild(ga)}
-['pointerdown','scroll','keydown'].forEach(function(e){addEventListener(e,start,{once:true,passive:true})});setTimeout(start,4000);
+['pointerdown','scroll','keydown'].forEach(function(e){addEventListener(e,start,{once:true,passive:true})});setTimeout(start,12000);
 document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href'),k=h.indexOf('tel:')===0?'call_click':h.indexOf('wa.me')>-1?'whatsapp_click':h.indexOf('mailto:')===0?'email_click':null;if(k)gtag('event',k,{link_url:h,transport_type:'beacon'})},true);
 })();

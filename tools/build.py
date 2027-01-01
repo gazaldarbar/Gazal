@@ -45,3 +45,13 @@ os.remove('src/.bundle.css')
 imgs=''.join(f'<image:image><image:loc>{S}{i}</image:loc></image:image>' for i in re.findall(r'images/gallery/[\w\-/]+\.(?:webp|jpg)',open('src/js/gallery-data.js').read()) if os.path.exists(i))
 day=datetime.date.today().isoformat()
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'+f'<url><loc>{S}</loc><lastmod>{day}</lastmod>{imgs}</url><url><loc>{S}en/</loc><lastmod>{day}</lastmod></url></urlset>')
+
+# put the styles inside each page: no render-blocking request, shorter font chain
+css=open('assets/app.css',encoding='utf-8').read()
+for path,up in (('index.html',''),('en/index.html','../')):
+    c=re.sub(r'url\((["\']?)(?!data:|#|https?:|\.\./)(?:\./)?([^)"\']+)\1\)',lambda m:'url("'+up+'assets/'+m[2]+'")',css)
+    c=c.replace('../images/',up+'images/')
+    h=open(path,encoding='utf-8').read()
+    h,n=re.subn(r'<link[^>]*assets/app\.css[^>]*>',lambda m:'<style>'+c.replace('</','<\\/')+'</style>',h,count=1)
+    assert n==1,'stylesheet link not found'
+    open(path,'w',encoding='utf-8').write(h)
